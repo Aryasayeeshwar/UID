@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ElectroMart — 100 Gadgets</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--c1:#0A0A0F;--c2:#12121A;--c3:#1C1C2A;--accent:#00E5FF;--accent2:#7B61FF;--text:#F0F0F5;--muted:#8888AA;--card:#16161F;--r:14px}
+html{scroll-behavior:smooth}
+body{background:var(--c1);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:var(--c2);border-bottom:1px solid #fff1;position:sticky;top:0;z-index:200;gap:14px}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:21px;letter-spacing:-.5px;color:var(--text);text-decoration:none;white-space:nowrap;cursor:pointer}
+.logo span{color:var(--accent)}
+.nav-search{display:flex;align-items:center;background:var(--c3);border:1px solid #fff1;border-radius:10px;padding:8px 14px;gap:8px;flex:1;max-width:420px}
+.nav-search input{background:none;border:none;outline:none;color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;width:100%}
+.nav-search input::placeholder{color:var(--muted)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.cart-btn{display:flex;align-items:center;gap:8px;background:var(--accent);color:#000;border:none;border-radius:10px;padding:9px 18px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:14px;cursor:pointer;transition:opacity .15s;white-space:nowrap}
+.cart-btn:hover{opacity:.85}
+.cbadge{background:#000;color:var(--accent);font-size:11px;font-weight:700;border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center}
+.nav-link{background:none;border:1px solid #fff2;color:var(--text);border-radius:10px;padding:9px 14px;font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all .15s;white-space:nowrap}
+.nav-link:hover{border-color:#fff4;background:#fff1}
+.nav-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;cursor:pointer;display:none;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#000;flex-shrink:0}
+.nav-avatar.show{display:flex}
+.hero{padding:52px 28px 44px;position:relative;overflow:hidden;border-bottom:1px solid #fff1}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;background:radial-gradient(circle,#00e5ff14 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-40px;left:30%;width:280px;height:280px;background:radial-gradient(circle,#7b61ff12 0%,transparent 70%);pointer-events:none}
+.htag{display:inline-block;background:#00e5ff12;border:1px solid #00e5ff30;color:var(--accent);font-size:12px;font-weight:500;padding:5px 14px;border-radius:20px;margin-bottom:14px;letter-spacing:.5px}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(28px,4.5vw,50px);font-weight:800;line-height:1.1;margin-bottom:14px;letter-spacing:-1.5px;position:relative;z-index:1}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:24px;max-width:500px;position:relative;z-index:1}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.btn1{background:var(--accent);color:#000;border:none;border-radius:10px;padding:11px 22px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:14px;cursor:pointer;transition:opacity .15s}
+.btn1:hover{opacity:.85}
+.btn2{background:none;color:var(--text);border:1px solid #fff2;border-radius:10px;padding:11px 22px;font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer;transition:border-color .15s}
+.btn2:hover{border-color:#fff5}
+.cats-wrap{padding:22px 28px 0}
+.cats{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.cats::-webkit-scrollbar{display:none}
+.chip{background:var(--card);border:1px solid #fff1;color:var(--muted);border-radius:30px;padding:7px 15px;font-size:13px;white-space:nowrap;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif;user-select:none}
+.chip:hover,.chip.active{background:#00e5ff12;border-color:#00e5ff35;color:var(--accent)}
+.filters{display:flex;align-items:center;gap:12px;padding:18px 28px 0;flex-wrap:wrap}
+.filters label{font-size:13px;color:var(--muted)}
+.ssel{background:var(--c3);border:1px solid #fff1;color:var(--text);border-radius:8px;padding:7px 12px;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;cursor:pointer}
+.prange{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.prange input[type=range]{accent-color:var(--accent);width:120px}
+#plabel{color:var(--accent);font-weight:500;min-width:80px}
+.rcount2{margin-left:auto;font-size:13px;color:var(--muted)}
+.promo{margin:20px 28px 0;background:linear-gradient(120deg,#7b61ff20,#00e5ff12);border:1px solid #7b61ff30;border-radius:var(--r);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.pt h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:4px}
+.pt p{font-size:13px;color:var(--muted)}
+.pbadge{background:var(--accent2);color:#fff;font-family:'Syne',sans-serif;font-size:18px;font-weight:800;padding:10px 16px;border-radius:10px;white-space:nowrap;flex-shrink:0}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:28px 28px 14px}
+.sh h2{font-family:'Syne',sans-serif;font-size:21px;font-weight:700;letter-spacing:-.3px}
+.sh span{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;padding:0 28px 40px}
+.card{background:var(--card);border:1px solid #fff0;border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;position:relative;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);border-color:#00e5ff22;box-shadow:0 14px 40px #00e5ff08}
+.bdg{position:absolute;top:10px;left:10px;font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;z-index:2;letter-spacing:.4px}
+.b-hot{background:#ff4f4f20;color:#ff7070;border:1px solid #ff4f4f40}
+.b-new{background:#00e5ff18;color:var(--accent);border:1px solid #00e5ff40}
+.b-deal{background:#7b61ff20;color:#a992ff;border:1px solid #7b61ff40}
+.b-top{background:#f5c84220;color:#f5c842;border:1px solid #f5c84240}
+.card-img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--c3);display:block;transition:transform .3s}
+.card:hover .card-img{transform:scale(1.04)}
+.cb{padding:13px;flex:1;display:flex;flex-direction:column}
+.cbrand{font-size:11px;color:var(--muted);margin-bottom:3px;letter-spacing:.3px;text-transform:uppercase}
+.cname{font-size:13px;font-weight:500;color:var(--text);line-height:1.4;margin-bottom:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px;flex:1}
+.stars{color:#f5c842;font-size:11px;letter-spacing:1px}
+.rct{font-size:11px;color:var(--muted)}
+.cfoot{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.price{font-family:'Syne',sans-serif;font-size:16px;font-weight:700}
+.oprice{font-size:11px;color:var(--muted);text-decoration:line-through;display:block}
+.add{width:32px;height:32px;border-radius:9px;background:var(--accent);border:none;color:#000;font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .15s,transform .1s;font-weight:700;flex-shrink:0}
+.add:hover{opacity:.85}
+.add:active{transform:scale(.88)}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--c3);border:1px solid #00e5ff40;color:var(--text);padding:10px 22px;border-radius:30px;font-size:13px;transition:transform .3s ease;z-index:9999;white-space:nowrap;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.ov{position:fixed;inset:0;background:#0009;z-index:499;display:none;backdrop-filter:blur(2px)}
+.ov.open{display:block}
+.drawer{position:fixed;top:0;right:-340px;width:320px;height:100%;background:var(--c2);border-left:1px solid #fff1;z-index:500;transition:right .3s ease;display:flex;flex-direction:column}
+.drawer.open{right:0}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 14px;border-bottom:1px solid #fff1}
+.dh h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:700}
+.xb{background:var(--c3);border:none;color:var(--muted);font-size:16px;width:30px;height:30px;border-radius:7px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.xb:hover{color:var(--text)}
+.ditems{flex:1;overflow-y:auto;padding:10px 18px}
+.empty{text-align:center;color:var(--muted);font-size:14px;margin-top:60px;line-height:1.9}
+.ci{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #fff1;align-items:center}
+.cimg{width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--c3);flex-shrink:0}
+.cinfo{flex:1;min-width:0}
+.cname2{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cprice{font-size:12px;color:var(--accent);margin-top:2px}
+.qty{display:flex;align-items:center;gap:6px;margin-top:5px}
+.qb{background:var(--c3);border:1px solid #fff1;color:var(--text);width:22px;height:22px;border-radius:5px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center}
+.qv{font-size:12px;min-width:16px;text-align:center}
+.df{padding:14px 18px 22px;border-top:1px solid #fff1}
+.dtotal{display:flex;justify-content:space-between;font-size:14px;font-weight:500;margin-bottom:12px}
+.dtv{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--accent)}
+.chk{width:100%;background:var(--accent);color:#000;border:none;border-radius:10px;padding:12px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:14px;cursor:pointer;transition:opacity .15s}
+.chk:hover{opacity:.85}
+.mbg{position:fixed;inset:0;background:#000b;z-index:600;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.mbg.open{display:flex}
+.modal{background:var(--c2);border:1px solid #fff1;border-radius:18px;width:100%;max-width:480px;overflow:hidden}
+.mimg{width:100%;aspect-ratio:16/9;object-fit:cover}
+.mbody{padding:22px}
+.mdbrand{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.mdname{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:10px;line-height:1.2}
+.mddesc{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:16px}
+.mdprice{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--accent);margin-bottom:4px}
+.mdold{font-size:13px;color:var(--muted);text-decoration:line-through;margin-bottom:20px}
+.mbtns{display:flex;gap:10px}
+.madd{flex:1;background:var(--accent);color:#000;border:none;border-radius:10px;padding:12px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:14px;cursor:pointer;transition:opacity .15s}
+.madd:hover{opacity:.85}
+.mclose{background:var(--c3);color:var(--muted);border:none;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:18px}
+.mclose:hover{color:var(--text)}
+.page{position:fixed;inset:0;background:var(--c1);z-index:700;overflow-y:auto;display:none}
+.page.open{display:block}
+.page-inner{max-width:560px;margin:0 auto;padding:40px 24px 80px}
+.page-back{display:flex;align-items:center;gap:8px;background:none;border:none;color:var(--muted);font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:28px;padding:0}
+.page-back:hover{color:var(--text)}
+.page-title{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-bottom:6px;letter-spacing:-1px}
+.page-sub{font-size:14px;color:var(--muted);margin-bottom:32px;line-height:1.6}
+.fgroup{margin-bottom:18px}
+.fgroup label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px;font-weight:500}
+.fgroup input,.fgroup select,.fgroup textarea{width:100%;background:var(--c3);border:1px solid #fff1;border-radius:10px;padding:12px 14px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;transition:border-color .15s}
+.fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{border-color:#00e5ff40}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fbtn{width:100%;background:var(--accent);color:#000;border:none;border-radius:12px;padding:14px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:15px;cursor:pointer;transition:opacity .15s;margin-top:8px}
+.fbtn:hover{opacity:.85}
+.fbtn2{width:100%;background:none;color:var(--text);border:1px solid #fff2;border-radius:12px;padding:14px;font-family:'DM Sans',sans-serif;font-size:15px;cursor:pointer;transition:all .15s;margin-top:10px}
+.fbtn2:hover{border-color:#fff5}
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--muted);font-size:13px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:#fff1}
+.pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.pay-card{background:var(--c3);border:1px solid #fff1;border-radius:12px;padding:16px;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:8px}
+.pay-card:hover,.pay-card.selected{border-color:#00e5ff40;background:#00e5ff08}
+.pay-card .pay-icon{font-size:24px}
+.pay-card .pay-name{font-size:14px;font-weight:500}
+.pay-card .pay-desc{font-size:12px;color:var(--muted)}
+.order-summary{background:var(--c3);border:1px solid #fff1;border-radius:12px;padding:18px;margin-bottom:24px}
+.order-summary h4{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:14px}
+.os-item{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+.os-total{display:flex;justify-content:space-between;font-size:15px;font-weight:500;padding-top:10px;border-top:1px solid #fff1;margin-top:4px}
+.os-total span:last-child{color:var(--accent);font-family:'Syne',sans-serif;font-weight:700}
+.about-hero{background:linear-gradient(135deg,#7b61ff18,#00e5ff10);border:1px solid #fff1;border-radius:16px;padding:32px;margin-bottom:28px;text-align:center}
+.about-hero p{font-size:15px;color:var(--muted);line-height:1.8}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.stat-box{background:var(--c3);border:1px solid #fff1;border-radius:12px;padding:18px;text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--accent);margin-bottom:4px}
+.stat-lbl{font-size:12px;color:var(--muted)}
+.about-section{margin-bottom:24px}
+.about-section h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:10px}
+.about-section p{font-size:14px;color:var(--muted);line-height:1.8}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin-top:14px}
+.team-card{background:var(--c3);border:1px solid #fff1;border-radius:12px;padding:16px;text-align:center}
+.team-av{width:52px;height:52px;border-radius:50%;background:var(--c2);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid #fff1}
+.team-name{font-size:13px;font-weight:500;margin-bottom:2px}
+.team-role{font-size:11px;color:var(--muted)}
+.auth-tabs{display:flex;background:var(--c3);border-radius:10px;padding:4px;margin-bottom:28px}
+.auth-tab{flex:1;padding:9px;text-align:center;font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer;border-radius:7px;transition:all .15s;color:var(--muted)}
+.auth-tab.active{background:var(--accent);color:#000;font-weight:500}
+.login-error{background:#ff4f4f12;border:1px solid #ff4f4f40;color:#ff7070;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:14px;display:none}
+.success-page{text-align:center;padding:40px 20px}
+.success-icon{font-size:56px;margin-bottom:20px}
+.success-page h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;margin-bottom:10px}
+.success-page p{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:24px}
+.order-id{background:var(--c3);border:1px solid #00e5ff30;border-radius:10px;padding:12px 20px;display:inline-block;font-family:'Syne',sans-serif;color:var(--accent);font-size:16px;margin-bottom:24px}
+.profile-header{background:linear-gradient(135deg,#00e5ff10,#7b61ff18);border:1px solid #fff1;border-radius:16px;padding:28px;margin-bottom:24px;display:flex;align-items:center;gap:20px}
+.profile-avatar{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#000;flex-shrink:0;border:3px solid #00e5ff30;position:relative;cursor:pointer}
+.avatar-edit{position:absolute;bottom:0;right:0;width:22px;height:22px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;border:2px solid var(--c2)}
+.profile-meta h2{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:4px}
+.profile-meta p{font-size:13px;color:var(--muted);margin-bottom:4px}
+.profile-badge{display:inline-block;background:#00e5ff12;border:1px solid #00e5ff30;color:var(--accent);font-size:11px;padding:3px 10px;border-radius:20px;margin-top:4px}
+.profile-tabs{display:flex;background:var(--c3);border-radius:10px;padding:4px;margin-bottom:24px;gap:4px;overflow-x:auto;scrollbar-width:none}
+.profile-tabs::-webkit-scrollbar{display:none}
+.ptab{flex:1;padding:9px 12px;text-align:center;font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;border-radius:7px;transition:all .15s;color:var(--muted);white-space:nowrap}
+.ptab.active{background:var(--accent);color:#000;font-weight:500}
+.ptab-content{display:none}
+.ptab-content.active{display:block}
+.info-card{background:var(--c3);border:1px solid #fff1;border-radius:12px;padding:20px;margin-bottom:16px}
+.info-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.info-card-header h4{font-family:'Syne',sans-serif;font-size:15px;font-weight:700}
+.edit-btn{background:none;border:1px solid #fff2;color:var(--muted);border-radius:8px;padding:6px 14px;font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .15s}
+.edit-btn:hover{border-color:var(--accent);color:var(--accent)}
+.info-row{display:flex;justify-content:space-between;align-items:flex-start;padding:9px 0;border-bottom:1px solid #fff1}
+.info-row:last-child{border-bottom:none;padding-bottom:0}
+.info-label{font-size:12px;color:var(--muted);min-width:120px}
+.info-value{font-size:13px;font-weight:500;text-align:right;word-break:break-all}
+.order-card{background:var(--c3);border:1px solid #fff1;border-radius:12px;padding:16px;margin-bottom:12px}
+.order-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.order-id-tag{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--accent)}
+.order-status{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500}
+.status-delivered{background:#00e5ff12;border:1px solid #00e5ff30;color:var(--accent)}
+.status-processing{background:#7b61ff20;border:1px solid #7b61ff40;color:#a992ff}
+.status-shipped{background:#f5c84220;border:1px solid #f5c84240;color:#f5c842}
+.order-items-preview{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.order-thumb{width:40px;height:40px;border-radius:8px;object-fit:cover;background:var(--c2);border:1px solid #fff1}
+.order-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.order-total-val{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text)}
+.addr-card{background:var(--c3);border:1px solid #fff1;border-radius:12px;padding:16px;margin-bottom:12px;position:relative}
+.addr-card.default-addr{border-color:#00e5ff30}
+.addr-default-tag{position:absolute;top:12px;right:12px;font-size:10px;background:#00e5ff12;border:1px solid #00e5ff30;color:var(--accent);padding:2px 8px;border-radius:20px}
+.addr-name{font-size:14px;font-weight:500;margin-bottom:4px}
+.addr-text{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:10px}
+.addr-phone{font-size:12px;color:var(--muted);margin-bottom:10px}
+.addr-actions{display:flex;gap:8px;flex-wrap:wrap}
+.addr-action-btn{background:none;border:1px solid #fff2;color:var(--muted);border-radius:7px;padding:5px 12px;font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .15s}
+.addr-action-btn:hover{border-color:#fff4;color:var(--text)}
+.wish-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.wish-item{background:var(--c2);border:1px solid #fff1;border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s}
+.wish-item:hover{transform:translateY(-2px)}
+.wish-img{width:100%;aspect-ratio:1;object-fit:cover}
+.wish-info{padding:10px}
+.wish-name{font-size:12px;font-weight:500;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wish-price{font-size:13px;color:var(--accent);font-family:'Syne',sans-serif;font-weight:700}
+.wish-remove{width:100%;background:none;border:1px solid #ff4f4f30;color:#ff7070;border-radius:7px;padding:6px;font-size:11px;cursor:pointer;margin-top:6px;font-family:'DM Sans',sans-serif;transition:all .15s}
+.wish-remove:hover{background:#ff4f4f12}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.mini-stat{background:var(--c3);border:1px solid #fff1;border-radius:12px;padding:14px;text-align:center}
+.mini-stat-num{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--accent)}
+.mini-stat-lbl{font-size:11px;color:var(--muted);margin-top:3px}
+.danger-zone{background:#ff4f4f08;border:1px solid #ff4f4f25;border-radius:12px;padding:18px;margin-top:24px}
+.danger-zone h4{font-size:14px;font-weight:500;color:#ff7070;margin-bottom:8px}
+.danger-zone p{font-size:12px;color:var(--muted);margin-bottom:12px}
+.danger-btn{background:none;border:1px solid #ff4f4f40;color:#ff7070;border-radius:8px;padding:8px 16px;font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .15s}
+.danger-btn:hover{background:#ff4f4f15}
+footer{background:var(--c2);border-top:1px solid #fff1;padding:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.fl{font-family:'Syne',sans-serif;font-weight:800;font-size:17px}
+.fl span{color:var(--accent)}
+footer p{font-size:13px;color:var(--muted)}
+@media(max-width:600px){
+  .nav,.hero,.cats-wrap,.filters,.sh,.grid,footer{padding-left:14px;padding-right:14px}
+  .promo{margin-left:14px;margin-right:14px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+  .frow{grid-template-columns:1fr}
+  .pay-methods{grid-template-columns:1fr}
+  .about-stats{grid-template-columns:1fr 1fr}
+  .nav-link{display:none}
+}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="ov" id="ov" onclick="closeCart()"></div>
+
+<!-- CART -->
+<div class="drawer" id="drawer">
+  <div class="dh"><h3>🛒 Your Cart</h3><button class="xb" onclick="closeCart()">✕</button></div>
+  <div class="ditems" id="cartItems"><p class="empty">🛒<br/>Cart is empty.<br/>Start shopping!</p></div>
+  <div class="df">
+    <div class="dtotal"><span>Total</span><span class="dtv" id="cartTotal">₹0</span></div>
+    <button class="chk" onclick="goToCheckout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="mbg" id="mbg" onclick="closeModal(event)">
+  <div class="modal">
+    <img class="mimg" id="mImg" src="" alt=""/>
+    <div class="mbody">
+      <div class="mdbrand" id="mBrand"></div>
+      <div class="mdname" id="mName"></div>
+      <div class="mddesc" id="mDesc"></div>
+      <div class="mdprice" id="mPrice"></div>
+      <div class="mdold" id="mOld"></div>
+      <div class="mbtns">
+        <button class="madd" id="mAdd">Add to Cart</button>
+        <button class="mclose" onclick="document.getElementById('mbg').classList.remove('open')">✕</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN PAGE -->
+<div class="page" id="loginPage">
+  <div class="page-inner">
+    <button class="page-back" onclick="closePage('loginPage')">← Back to Shop</button>
+    <div class="page-title">Welcome Back</div>
+    <div class="page-sub">Sign in to track orders, save wishlist and get exclusive deals.</div>
+    <div class="auth-tabs">
+      <div class="auth-tab active" onclick="switchTab('login')">Sign In</div>
+      <div class="auth-tab" onclick="switchTab('register')">Create Account</div>
+    </div>
+    <div id="loginForm">
+      <div class="login-error" id="loginError"></div>
+      <div class="fgroup"><label>Email Address</label><input type="email" id="loginEmail" placeholder="you@example.com"/></div>
+      <div class="fgroup"><label>Password</label><input type="password" id="loginPass" placeholder="Enter your password"/></div>
+      <button class="fbtn" onclick="doLogin()">Sign In</button>
+      <div class="divider">or continue with</div>
+      <button class="fbtn2" onclick="socialLogin('Google')">🔍 Continue with Google</button>
+      <button class="fbtn2" style="margin-top:8px" onclick="socialLogin('Apple')">🍎 Continue with Apple</button>
+    </div>
+    <div id="registerForm" style="display:none">
+      <div class="frow">
+        <div class="fgroup"><label>First Name</label><input type="text" id="regFname" placeholder="Arya"/></div>
+        <div class="fgroup"><label>Last Name</label><input type="text" id="regLname" placeholder="Sayeeshwar"/></div>
+      </div>
+      <div class="fgroup"><label>Email Address</label><input type="email" id="regEmail" placeholder="you@example.com"/></div>
+      <div class="fgroup"><label>Mobile Number</label><input type="tel" id="regPhone" placeholder="+91 98765 43210"/></div>
+      <div class="fgroup"><label>Password</label><input type="password" placeholder="Create a strong password"/></div>
+      <button class="fbtn" onclick="doRegister()">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT US PAGE -->
+<div class="page" id="aboutPage">
+  <div class="page-inner">
+    <button class="page-back" onclick="closePage('aboutPage')">← Back to Shop</button>
+    <div class="about-hero">
+      <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:10px">Electro<span style="color:var(--accent)">Mart</span></div>
+      <p>India's most loved online destination for premium electronics — curated for tech lovers since 2020.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box"><div class="stat-num">100+</div><div class="stat-lbl">Gadgets</div></div>
+      <div class="stat-box"><div class="stat-num">5L+</div><div class="stat-lbl">Customers</div></div>
+      <div class="stat-box"><div class="stat-num">4.8★</div><div class="stat-lbl">Avg Rating</div></div>
+    </div>
+    <div class="about-section">
+      <h3>Our Story</h3>
+      <p>ElectroMart started in 2026 with a simple mission: make premium electronics accessible to every Indian household. We hand-pick every product, verify authenticity, and negotiate the best prices. From ₹499 earbuds to pro cameras, we've got you covered.</p>
+    </div>
+    <div class="about-section">
+      <h3>Why Choose Us?</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+        <div style="background:var(--c3);border:1px solid #fff1;border-radius:12px;padding:14px"><div style="font-size:20px;margin-bottom:8px">🛡️</div><div style="font-size:14px;font-weight:500;margin-bottom:4px">100% Genuine</div><div style="font-size:12px;color:var(--muted)">Verified authentic from authorised distributors</div></div>
+        <div style="background:var(--c3);border:1px solid #fff1;border-radius:12px;padding:14px"><div style="font-size:20px;margin-bottom:8px">🚀</div><div style="font-size:14px;font-weight:500;margin-bottom:4px">Fast Delivery</div><div style="font-size:12px;color:var(--muted)">2-day delivery across 500+ cities in India</div></div>
+        <div style="background:var(--c3);border:1px solid #fff1;border-radius:12px;padding:14px"><div style="font-size:20px;margin-bottom:8px">↩️</div><div style="font-size:14px;font-weight:500;margin-bottom:4px">Easy Returns</div><div style="font-size:12px;color:var(--muted)">7-day hassle-free returns on all orders</div></div>
+        <div style="background:var(--c3);border:1px solid #fff1;border-radius:12px;padding:14px"><div style="font-size:20px;margin-bottom:8px">💬</div><div style="font-size:14px;font-weight:500;margin-bottom:4px">24/7 Support</div><div style="font-size:12px;color:var(--muted)">Live chat, email and phone support</div></div>
+      </div>
+    </div>
+    <div class="about-section">
+      <h3>Our Team</h3>
+      <div class="team-grid">
+        <div class="team-card"><div class="team-av">👨‍💼</div><div class="team-name">Arya Sayeeshwar</div><div class="team-role">Founder & CEO</div></div>
+        <div class="team-card"><div class="team-av">👩‍💻</div><div class="team-name">Priya Nair</div><div class="team-role">CTO</div></div>
+        <div class="team-card"><div class="team-av">👨‍🎨</div><div class="team-name">Rohan Das</div><div class="team-role">Head of Design</div></div>
+        <div class="team-card"><div class="team-av">👩‍📦</div><div class="team-name">Sneha Reddy</div><div class="team-role">Operations</div></div>
+      </div>
+    </div>
+    <div class="about-section">
+      <h3>Contact Us</h3>
+      <div style="background:var(--c3);border:1px solid #fff1;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px">
+        <div style="font-size:14px">📧 <span style="color:var(--muted)">support@electromart.in</span></div>
+        <div style="font-size:14px">📞 <span style="color:var(--muted)">1800-123-4567 (Toll Free)</span></div>
+        <div style="font-size:14px">📍 <span style="color:var(--muted)">ElectroMart HQ, Koramangala, Bengaluru 560034</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT PAGE -->
+<div class="page" id="checkoutPage">
+  <div class="page-inner">
+    <button class="page-back" onclick="closePage('checkoutPage')">← Back to Cart</button>
+    <div class="page-title">Checkout</div>
+    <div class="page-sub">Fill in your delivery details and choose a payment method.</div>
+    <div class="order-summary" id="checkoutSummary"></div>
+    <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:16px">📦 Delivery Details</div>
+    <div class="frow">
+      <div class="fgroup"><label>Full Name *</label><input type="text" id="dlName" placeholder="Raj Kumar"/></div>
+      <div class="fgroup"><label>Mobile Number *</label><input type="tel" id="dlPhone" placeholder="+91 98765 43210"/></div>
+    </div>
+    <div class="fgroup"><label>Email Address</label><input type="email" id="dlEmail" placeholder="raj@example.com"/></div>
+    <div class="fgroup"><label>House / Flat / Building *</label><input type="text" id="dlAddress" placeholder="Flat 4B, Green Towers"/></div>
+    <div class="fgroup"><label>Street / Area / Locality *</label><input type="text" id="dlStreet" placeholder="MG Road, Koramangala"/></div>
+    <div class="frow">
+      <div class="fgroup"><label>City *</label><input type="text" id="dlCity" placeholder="Bengaluru"/></div>
+      <div class="fgroup"><label>State *</label>
+        <select id="dlState"><option value="">Select State</option><option>Tamil Nadu</option><option>Karnataka</option><option>Maharashtra</option><option>Delhi</option><option>Telangana</option><option>Kerala</option><option>Gujarat</option><option>Rajasthan</option><option>West Bengal</option><option>Uttar Pradesh</option><option>Madhya Pradesh</option><option>Punjab</option><option>Haryana</option><option>Bihar</option><option>Andhra Pradesh</option></select>
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fgroup"><label>PIN Code *</label><input type="text" id="dlPin" placeholder="560034" maxlength="6"/></div>
+      <div class="fgroup"><label>Landmark (optional)</label><input type="text" id="dlLandmark" placeholder="Near Metro Station"/></div>
+    </div>
+    <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin:24px 0 16px">💳 Payment Method</div>
+    <div class="pay-methods">
+      <div class="pay-card selected" id="pm-upi" onclick="selectPayment('upi')"><div class="pay-icon">📱</div><div class="pay-name">UPI</div><div class="pay-desc">GPay, PhonePe, Paytm</div></div>
+      <div class="pay-card" id="pm-card" onclick="selectPayment('card')"><div class="pay-icon">💳</div><div class="pay-name">Credit / Debit Card</div><div class="pay-desc">Visa, Mastercard, RuPay</div></div>
+      <div class="pay-card" id="pm-netbanking" onclick="selectPayment('netbanking')"><div class="pay-icon">🏦</div><div class="pay-name">Net Banking</div><div class="pay-desc">All major banks</div></div>
+      <div class="pay-card" id="pm-cod" onclick="selectPayment('cod')"><div class="pay-icon">💵</div><div class="pay-name">Cash on Delivery</div><div class="pay-desc">Pay when delivered</div></div>
+    </div>
+    <div id="upiDetails"><div class="fgroup"><label>UPI ID</label><input type="text" placeholder="yourname@upi"/></div></div>
+    <div id="cardDetails" style="display:none">
+      <div class="fgroup"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19"/></div>
+      <div class="frow"><div class="fgroup"><label>Expiry</label><input type="text" placeholder="MM/YY" maxlength="5"/></div><div class="fgroup"><label>CVV</label><input type="password" placeholder="•••" maxlength="3"/></div></div>
+      <div class="fgroup"><label>Name on Card</label><input type="text" placeholder="RAJ KUMAR"/></div>
+    </div>
+    <div id="netbankingDetails" style="display:none"><div class="fgroup"><label>Select Bank</label><select><option>State Bank of India</option><option>HDFC Bank</option><option>ICICI Bank</option><option>Axis Bank</option><option>Kotak Mahindra</option><option>Punjab National Bank</option></select></div></div>
+    <div id="codDetails" style="display:none"><div style="background:#f5c84210;border:1px solid #f5c84230;border-radius:10px;padding:14px;font-size:13px;color:#f5c842">⚠️ COD available up to ₹50,000. Extra ₹49 handling fee applies.</div></div>
+    <button class="fbtn" onclick="placeOrder()" style="margin-top:20px">🔒 Place Order Securely</button>
+    <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:12px">Secured with 256-bit SSL encryption</p>
+  </div>
+</div>
+
+<!-- SUCCESS PAGE -->
+<div class="page" id="successPage">
+  <div class="page-inner">
+    <div class="success-page">
+      <div class="success-icon">🎉</div>
+      <h2>Order Placed!</h2>
+      <p>Thank you for shopping with ElectroMart. Your order will be delivered within 2-3 business days.</p>
+      <div class="order-id" id="orderId">Order #EM-000000</div>
+      <p style="font-size:13px;color:var(--muted)">Confirmation SMS and email sent to your registered details.</p>
+      <button class="fbtn" onclick="continueShopping()" style="max-width:300px;margin:20px auto 0">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE PAGE -->
+<div class="page" id="profilePage">
+  <div class="page-inner">
+    <button class="page-back" onclick="closePage('profilePage')">← Back to Shop</button>
+    <div class="profile-header">
+      <div class="profile-avatar" id="profileAvatar" onclick="showToast('Avatar upload coming soon!')">RK<div class="avatar-edit">✏️</div></div>
+      <div class="profile-meta">
+        <h2 id="profileDisplayName">Raj Kumar</h2>
+        <p id="profileDisplayEmail">raj@example.com</p>
+        <p id="profileDisplayPhone">+91 98765 43210</p>
+        <div class="profile-badge">⭐ Premium Member</div>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="mini-stat"><div class="mini-stat-num" id="statOrders">3</div><div class="mini-stat-lbl">Orders</div></div>
+      <div class="mini-stat"><div class="mini-stat-num" id="statWishlist">5</div><div class="mini-stat-lbl">Wishlist</div></div>
+      <div class="mini-stat"><div class="mini-stat-num" id="statSaved">₹4,210</div><div class="mini-stat-lbl">Saved</div></div>
+    </div>
+    <div class="profile-tabs">
+      <div class="ptab active" onclick="switchProfileTab('info')">👤 My Info</div>
+      <div class="ptab" onclick="switchProfileTab('orders')">📦 Orders</div>
+      <div class="ptab" onclick="switchProfileTab('addresses')">📍 Addresses</div>
+      <div class="ptab" onclick="switchProfileTab('wishlist')">❤️ Wishlist</div>
+      <div class="ptab" onclick="switchProfileTab('settings')">⚙️ Settings</div>
+    </div>
+    <div class="ptab-content active" id="tab-info">
+      <div class="info-card">
+        <div class="info-card-header"><h4>Personal Details</h4><button class="edit-btn" onclick="toggleEditProfile()">✏️ Edit</button></div>
+        <div id="profileView">
+          <div class="info-row"><span class="info-label">Full Name</span><span class="info-value" id="pv-name">Raj Kumar</span></div>
+          <div class="info-row"><span class="info-label">Email</span><span class="info-value" id="pv-email">raj@example.com</span></div>
+          <div class="info-row"><span class="info-label">Mobile</span><span class="info-value" id="pv-phone">+91 98765 43210</span></div>
+          <div class="info-row"><span class="info-label">Date of Birth</span><span class="info-value" id="pv-dob">15 Aug 1995</span></div>
+          <div class="info-row"><span class="info-label">Gender</span><span class="info-value" id="pv-gender">Male</span></div>
+          <div class="info-row"><span class="info-label">Member Since</span><span class="info-value" id="pv-since">Jan 2024</span></div>
+        </div>
+        <div id="profileEdit" style="display:none">
+          <div class="frow"><div class="fgroup"><label>First Name</label><input type="text" id="pe-fname" placeholder="Raj"/></div><div class="fgroup"><label>Last Name</label><input type="text" id="pe-lname" placeholder="Kumar"/></div></div>
+          <div class="fgroup"><label>Email Address</label><input type="email" id="pe-email" placeholder="raj@example.com"/></div>
+          <div class="fgroup"><label>Mobile Number</label><input type="tel" id="pe-phone" placeholder="+91 98765 43210"/></div>
+          <div class="frow"><div class="fgroup"><label>Date of Birth</label><input type="date" id="pe-dob"/></div><div class="fgroup"><label>Gender</label><select id="pe-gender"><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select></div></div>
+          <div style="display:flex;gap:10px;margin-top:4px">
+            <button class="fbtn" onclick="saveProfile()" style="margin-top:0">Save Changes</button>
+            <button class="fbtn2" onclick="toggleEditProfile()" style="margin-top:0;max-width:120px">Cancel</button>
+          </div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-header"><h4>Account Security</h4></div>
+        <div class="info-row"><span class="info-label">Password</span><span class="info-value">••••••••</span></div>
+        <div class="info-row"><span class="info-label">2-Factor Auth</span><span class="info-value" style="color:#f5c842">Not enabled</span></div>
+        <div class="info-row"><span class="info-label">Last Login</span><span class="info-value">Today, 10:32 AM</span></div>
+        <button class="fbtn2" style="margin-top:14px;font-size:13px" onclick="showToast('Password reset link sent 📧')">Change Password</button>
+      </div>
+    </div>
+    <div class="ptab-content" id="tab-orders"><div id="ordersList"></div></div>
+    <div class="ptab-content" id="tab-addresses"><div id="addressList"></div><button class="fbtn2" style="margin-top:4px" onclick="showToast('Add address — coming soon!')">+ Add New Address</button></div>
+    <div class="ptab-content" id="tab-wishlist"><div class="wish-grid" id="wishlistGrid"></div></div>
+    <div class="ptab-content" id="tab-settings">
+      <div class="info-card">
+        <div class="info-card-header"><h4>Notifications</h4></div>
+        <div class="info-row"><span class="info-label">Order Updates</span><label style="cursor:pointer"><input type="checkbox" checked style="accent-color:var(--accent)"/> SMS &amp; Email</label></div>
+        <div class="info-row"><span class="info-label">Deals &amp; Offers</span><label style="cursor:pointer"><input type="checkbox" checked style="accent-color:var(--accent)"/> Email only</label></div>
+        <div class="info-row"><span class="info-label">New Arrivals</span><label style="cursor:pointer"><input type="checkbox" style="accent-color:var(--accent)"/> Disabled</label></div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-header"><h4>Preferences</h4></div>
+        <div class="info-row"><span class="info-label">Language</span><select class="ssel" style="font-size:12px;padding:4px 10px"><option>English</option><option>Tamil</option><option>Hindi</option><option>Telugu</option></select></div>
+        <div class="info-row"><span class="info-label">Currency</span><select class="ssel" style="font-size:12px;padding:4px 10px"><option>INR (₹)</option><option>USD ($)</option></select></div>
+      </div>
+      <div class="danger-zone">
+        <h4>⚠️ Danger Zone</h4>
+        <p>These actions are permanent and cannot be undone.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="danger-btn" onclick="showToast('Account deactivated.')">Deactivate Account</button>
+          <button class="danger-btn" onclick="doLogout()">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN NAV -->
+<nav class="nav">
+  <a class="logo" onclick="showShop()">Electro<span>Mart</span></a>
+  <div class="nav-search">
+    <span style="color:var(--muted)">🔍</span>
+    <input id="si" type="text" placeholder="Search 100 gadgets..." oninput="af()"/>
+  </div>
+  <div class="nav-right">
+    <button class="nav-link" onclick="openPage('aboutPage')">About Us</button>
+    <button class="nav-link" id="navSignIn" onclick="openPage('loginPage')">Sign In</button>
+    <button class="nav-avatar" id="navAvatar" onclick="openPage('profilePage')" title="My Profile">RK</button>
+    <button class="cart-btn" onclick="openCart()">🛒 Cart <span class="cbadge" id="cc">0</span></button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="htag">100 Gadgets · Prices from ₹499</div>
+  <h1>Every gadget you'll<br/>ever <em>need.</em></h1>
+  <p>100 hand-picked electronic gadgets — from ₹499 earbuds to pro cameras. Filter, sort, and shop with ease.</p>
+  <div class="hbtns">
+    <button class="btn1" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop All 100</button>
+    <button class="btn2" onclick="fc('deals',document.querySelector('[data-cat=deals]'))">View Deals</button>
+  </div>
+</section>
+
+<div class="cats-wrap">
+  <div class="cats">
+    <div class="chip active" data-cat="all" onclick="fc('all',this)">🔥 All (100)</div>
+    <div class="chip" data-cat="audio" onclick="fc('audio',this)">🎧 Audio</div>
+    <div class="chip" data-cat="wearables" onclick="fc('wearables',this)">⌚ Wearables</div>
+    <div class="chip" data-cat="phones" onclick="fc('phones',this)">📱 Phones</div>
+    <div class="chip" data-cat="computing" onclick="fc('computing',this)">💻 Computing</div>
+    <div class="chip" data-cat="gaming" onclick="fc('gaming',this)">🎮 Gaming</div>
+    <div class="chip" data-cat="smarthome" onclick="fc('smarthome',this)">🏠 Smart Home</div>
+    <div class="chip" data-cat="cameras" onclick="fc('cameras',this)">📷 Cameras</div>
+    <div class="chip" data-cat="accessories" onclick="fc('accessories',this)">🔌 Accessories</div>
+    <div class="chip" data-cat="health" onclick="fc('health',this)">💪 Health Tech</div>
+    <div class="chip" data-cat="deals" onclick="fc('deals',this)">🏷️ Deals</div>
+  </div>
+</div>
+
+<div class="filters">
+  <label>Sort:</label>
+  <select class="ssel" id="ss" onchange="af()">
+    <option value="default">Featured</option>
+    <option value="price-asc">Price: Low → High</option>
+    <option value="price-desc">Price: High → Low</option>
+    <option value="rating">Top Rated</option>
+    <option value="name">Name A–Z</option>
+  </select>
+  <div class="prange">
+    <span>Max:</span>
+    <input type="range" id="mp" min="499" max="200000" step="500" value="200000" oninput="af()"/>
+    <span id="plabel">All</span>
+  </div>
+  <div class="rcount2" id="rc">100 products</div>
+</div>
+
+<div class="promo">
+  <div class="pt"><h3>Festival Sale is Live 🎉</h3><p>Up to 40% off on 100+ gadgets. Limited time only.</p></div>
+  <div class="pbadge">UP TO 40% OFF</div>
+</div>
+
+<section id="shop">
+  <div class="sh"><h2 id="st">All Gadgets</h2><span id="ss2">100 products</span></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<footer>
+  <div class="fl">Electro<span>Mart</span></div>
+  <p>© 2026 ElectroMart · Made for tech lovers in India</p>
+  <p style="cursor:pointer;text-decoration:underline" onclick="openPage('aboutPage')">About Us</p>
+  <p>Free shipping above ₹999</p>
+</footer>
+
+<script>
+const U="https://images.unsplash.com/";
+const IMGS={
+  1:"photo-1505740420928-5e560c06d30e",2:"photo-1583394838336-acd977736f90",3:"photo-1546435770-a3e426bf472b",
+  4:"photo-1590658268037-6bf12165a8df",5:"photo-1484704849700-f032a568e944",6:"photo-1572536147248-ac59a8abfa4b",
+  7:"photo-1608043152269-423dbba4e7e1",8:"photo-1608478930772-40e5f43b5093",9:"photo-1519892300165-cb5542fb47c7",
+  10:"photo-1505751171710-1f6d0ace5a85",11:"photo-1624454002302-36b824d7bd0a",12:"photo-1598327105666-5b89351aff97",
+  13:"photo-1526170375885-4d8ecf77b99f",14:"photo-1545127398-14699f92334b",15:"photo-1558089687-db69b5b4c53e",
+  16:"photo-1523275335684-37898b6baf30",17:"photo-1617625802912-cde586faf331",18:"photo-1508685096489-7aacd43bd3b1",
+  19:"photo-1544117519-31a4b719223d",20:"photo-1579586337278-3befd40fd17a",21:"photo-1575311373937-040b8e1fd5b6",
+  22:"photo-1434494878577-86c23bcb06b9",23:"photo-1551816230-ef5deaed4a26",24:"photo-1547394765-185e1e68f34e",
+  25:"photo-1559888292-8aa64fd2c1e7",26:"photo-1592750475338-74b7b21085ab",27:"photo-1510557880182-3d4d3cba35a5",
+  28:"photo-1585060544812-6b45742d762f",29:"photo-1511707171634-5f897ff02aa9",30:"photo-1567581935884-3349723552ca",
+  31:"photo-1542751371-adc38448a05e",32:"photo-1589802829985-817e51171b92",33:"photo-1556656793-08538906a9f8",
+  34:"photo-1512941937669-90a1b58e7e9c",35:"photo-1574944985070-8f3ebc0b56ce",36:"photo-1496181133206-80ce9b88a853",
+  37:"photo-1593642632559-0c6d3fc62b89",38:"photo-1527864550417-7fd91fc51a46",39:"photo-1587829741301-dc798b83add3",
+  40:"photo-1518770660439-4636190af475",41:"photo-1544197150-b99a580bb7a8",42:"photo-1625948515291-69613efd103f",
+  43:"photo-1531492746076-161ca9bcad58",44:"photo-1555617981-dac3772e4c31",45:"photo-1616763355548-1b606f439f86",
+  46:"photo-1606813907291-d86efa9b94db",47:"photo-1621259182978-fbf93132d53d",48:"photo-1580327332925-a10e6cb11baa",
+  49:"photo-1593642702821-c8da6771f0c6",50:"photo-1592155931584-901ac15763e3",51:"photo-1649180556628-9ba704115795",
+  52:"photo-1612287230202-1ff1d85d1bdf",53:"photo-1550745165-9bc0b252726f",54:"photo-1535223289429-462ea9301402",
+  55:"photo-1564466809058-bf4114d55352",56:"photo-1512446816042-444d641267d4",57:"photo-1558618666-fcd25c85cd64",
+  58:"photo-1558002038-1055907df827",59:"photo-1574269909862-7e1d70bb8078",60:"photo-1585771724684-38269d6639fd",
+  61:"photo-1579407364450-481fe19dbfaa",62:"photo-1563013544-824ae1b704d3",63:"photo-1583147610148-a5e88a2de2e4",
+  64:"photo-1544427920-c49ccfb85579",65:"photo-1555664424-778a1e5e1b48",66:"photo-1516035069371-29a1b244cc32",
+  67:"photo-1502920917128-1aa500764cbd",68:"photo-1495707902641-75cac588d2e9",69:"photo-1542038784456-1ea8e935640e",
+  70:"photo-1609081219090-a6d81d3085bf",71:"photo-1563206767-5b18f218e8de",72:"photo-1581591524425-c7e0978865fc",
+  73:"photo-1617005082133-548c4dd27f35",74:"photo-1611532736597-de2d4265fba3",75:"photo-1512054502232-10a0a035d672",
+  76:"photo-1583394293214-dce5beea3f5b",77:"photo-1609861395163-a5c7f6b0a4f5",78:"photo-1601132359864-c974e79890ac",
+  79:"photo-1619615056668-3e971c65cbff",80:"photo-1519389950473-47ba0277781c",81:"photo-1618160702438-9b02ab6515c9",
+  82:"photo-1610438235354-a6ae5528385c",83:"photo-1609091839311-d5365f9ff1c5",84:"photo-1519163428-6b8da0a2d8af",
+  85:"photo-1533421821268-d20b19d1e5b1",86:"photo-1576091160550-2173dba999ef",87:"photo-1559757148-5c350d0d3c56",
+  88:"photo-1607619056574-7b8d3ee536b2",89:"photo-1571019613454-1cb2f99b2d8b",90:"photo-1504257432389-52343af06ae3",
+  91:"photo-1530026405186-ed1f139313f8",92:"photo-1510598969022-c4c6c5d05769",93:"photo-1576670159805-381a12028e3e",
+  94:"photo-1608354580875-30bd4168b351",95:"photo-1546069901-ba9599a7e63c",96:"photo-1493723843671-1d655e66ac1c",
+  97:"photo-1483706600674-e0dc8b5ef2b5",98:"photo-1478156277108-d12e6e99a1fd",99:"photo-1538481199705-c710c4e965fc",
+  100:"photo-1556742049-0cfed4f6a45d"
+};
+function gi(id){return U+IMGS[id]+"?auto=format&fit=crop&w=400&h=400&q=80";}
+
+const P=[
+  {id:1,name:"Sony WH-1000XM6 Wireless Headphones",brand:"Sony",price:29990,op:34990,cat:"audio",badge:"hot",r:4.8,rv:2341,desc:"Industry-leading noise cancellation, LDAC Hi-Res Audio and 30-hour battery."},
+  {id:2,name:"boAt Rockerz 450 Bluetooth Headphone",brand:"boAt",price:1299,op:2990,cat:"audio",badge:"deal",r:4.3,rv:89212,desc:"Super extra bass with 15-hour playback and foldable on-ear design."},
+  {id:3,name:"JBL Tune 770NC Wireless Headphones",brand:"JBL",price:5999,op:8499,cat:"audio",badge:"deal",r:4.5,rv:12043,desc:"Active noise cancellation, 70-hour battery and deep JBL bass."},
+  {id:4,name:"Apple AirPods Pro 3",brand:"Apple",price:26900,op:29900,cat:"audio",badge:"new",r:4.9,rv:54210,desc:"Adaptive transparency, H3 chip and personalized spatial audio."},
+  {id:5,name:"Bose QuietComfort 45",brand:"Bose",price:24990,op:29990,cat:"audio",badge:"",r:4.7,rv:8932,desc:"Balanced audio and world-class noise cancellation in a comfortable design."},
+  {id:6,name:"Noise Buds VS104 TWS Earbuds",brand:"Noise",price:799,op:1499,cat:"audio",badge:"deal",r:4.1,rv:43210,desc:"30-hour playtime, Insta Charge and environmental noise cancellation."},
+  {id:7,name:"JBL Flip 7 Portable Speaker",brand:"JBL",price:12999,op:15999,cat:"audio",badge:"hot",r:4.6,rv:7821,desc:"IP67 waterproof with bold JBL Pro Sound and 12-hour battery life."},
+  {id:8,name:"Marshall Emberton II BT Speaker",brand:"Marshall",price:14999,op:17999,cat:"audio",badge:"",r:4.7,rv:3241,desc:"Iconic Marshall sound in a compact portable form with 30-hour battery."},
+  {id:9,name:"Sony WF-1000XM5 True Wireless",brand:"Sony",price:19990,op:24990,cat:"audio",badge:"deal",r:4.8,rv:9821,desc:"Exceptional ANC, LDAC Hi-Res Audio in compact lightweight earbuds."},
+  {id:10,name:"Sennheiser Momentum 4 Wireless",brand:"Sennheiser",price:26990,op:31990,cat:"audio",badge:"",r:4.7,rv:4312,desc:"60-hour battery, adaptive ANC and audiophile-grade sound quality."},
+  {id:11,name:"boAt Airdopes 141 TWS Earbuds",brand:"boAt",price:999,op:2499,cat:"audio",badge:"deal",r:4.2,rv:120340,desc:"42-hour playtime, BEAST mode for gaming and IPX4 water resistance."},
+  {id:12,name:"Anker Soundcore P40i Earbuds",brand:"Anker",price:3999,op:5999,cat:"audio",badge:"new",r:4.5,rv:6723,desc:"60-hour playtime, adaptive ANC and multipoint connection support."},
+  {id:13,name:"Bose SoundLink Flex Speaker",brand:"Bose",price:12900,op:14900,cat:"audio",badge:"",r:4.6,rv:5432,desc:"IP67 waterproof, floatable speaker with PositionIQ technology."},
+  {id:14,name:"Sony SRS-XB100 Portable Speaker",brand:"Sony",price:3490,op:4990,cat:"audio",badge:"deal",r:4.4,rv:8921,desc:"Compact IP67 rated Bluetooth speaker with 16-hour battery life."},
+  {id:15,name:"Ptron Bassbuds Pro TWS Earbuds",brand:"Ptron",price:499,op:999,cat:"audio",badge:"deal",r:4.0,rv:53210,desc:"True wireless earbuds with immersive bass and touch controls."},
+  {id:16,name:"Apple Watch Series 10",brand:"Apple",price:45900,op:49900,cat:"wearables",badge:"new",r:4.9,rv:51020,desc:"Thinnest Apple Watch with advanced health sensors and crash detection."},
+  {id:17,name:"Samsung Galaxy Watch 7",brand:"Samsung",price:28999,op:33999,cat:"wearables",badge:"hot",r:4.7,rv:12341,desc:"Advanced health monitoring with BioActive sensor and 3-day battery."},
+  {id:18,name:"Garmin Fenix 8 GPS Watch",brand:"Garmin",price:89999,op:99999,cat:"wearables",badge:"",r:4.8,rv:8760,desc:"Multi-sport GPS smartwatch with AMOLED display and solar charging."},
+  {id:19,name:"Noise ColorFit Pro 5 Smartwatch",brand:"Noise",price:2499,op:4999,cat:"wearables",badge:"deal",r:4.3,rv:43210,desc:"1.43\" AMOLED display, BT calling and 100+ sports modes."},
+  {id:20,name:"Fire-Boltt Ninja Call Pro Plus",brand:"Fire-Boltt",price:1299,op:2999,cat:"wearables",badge:"deal",r:4.1,rv:78932,desc:"1.83\" HD display with Bluetooth calling and complete health tracking."},
+  {id:21,name:"Fitbit Charge 6",brand:"Fitbit",price:14999,op:17999,cat:"wearables",badge:"",r:4.5,rv:9821,desc:"Built-in GPS, Google Maps and Google Wallet on your wrist."},
+  {id:22,name:"OnePlus Watch 2R",brand:"OnePlus",price:9999,op:12999,cat:"wearables",badge:"new",r:4.5,rv:7641,desc:"100-hour battery with Wear OS and dual-chip architecture."},
+  {id:23,name:"boAt Storm Pro+ Smartwatch",brand:"boAt",price:1799,op:3999,cat:"wearables",badge:"deal",r:4.2,rv:34120,desc:"1.96\" ultra HD display, BT calling and multi-sport tracking."},
+  {id:24,name:"Amazfit GTR 4 Smartwatch",brand:"Amazfit",price:12999,op:15999,cat:"wearables",badge:"deal",r:4.4,rv:11230,desc:"150+ sports modes, dual-band GPS and Zepp OS 2.0."},
+  {id:25,name:"Xiaomi Smart Band 9",brand:"Xiaomi",price:2999,op:3999,cat:"wearables",badge:"new",r:4.4,rv:28910,desc:"AMOLED display, 21-day battery and SpO2 health monitoring."},
+  {id:26,name:"Samsung Galaxy S25 Ultra",brand:"Samsung",price:129999,op:139999,cat:"phones",badge:"hot",r:4.9,rv:32103,desc:"200MP camera, Snapdragon 8 Elite and Galaxy AI built-in."},
+  {id:27,name:"Apple iPhone 16 Pro",brand:"Apple",price:119900,op:129900,cat:"phones",badge:"hot",r:4.9,rv:54320,desc:"A18 Pro chip, 48MP triple camera system and 4K 120fps video."},
+  {id:28,name:"OnePlus 13",brand:"OnePlus",price:69999,op:74999,cat:"phones",badge:"deal",r:4.7,rv:21090,desc:"Snapdragon 8 Elite, Hasselblad cameras and 100W SUPERVOOC charging."},
+  {id:29,name:"Xiaomi 14 Ultra",brand:"Xiaomi",price:99999,op:109999,cat:"phones",badge:"new",r:4.8,rv:12341,desc:"Leica quad cameras, Snapdragon 8 Gen 3 and 90W wired charging."},
+  {id:30,name:"Realme GT 7 Pro",brand:"Realme",price:59999,op:64999,cat:"phones",badge:"deal",r:4.6,rv:9821,desc:"Snapdragon 8 Elite, 6000mAh battery and 120W super charging."},
+  {id:31,name:"Apple iPad Pro M4 11\"",brand:"Apple",price:109900,op:119900,cat:"phones",badge:"new",r:4.9,rv:33020,desc:"Ultra Retina XDR OLED, M4 chip and thinnest Apple product ever."},
+  {id:32,name:"Samsung Galaxy Tab S10+",brand:"Samsung",price:89999,op:99999,cat:"phones",badge:"",r:4.7,rv:8732,desc:"12.4\" Dynamic AMOLED 2X, Snapdragon 8 Gen 3 and DeX mode."},
+  {id:33,name:"Moto G85 5G",brand:"Motorola",price:17999,op:21999,cat:"phones",badge:"deal",r:4.4,rv:18920,desc:"6.67\" pOLED display, Snapdragon 6s Gen 3 and 50MP Sony sensor."},
+  {id:34,name:"Poco X7 Pro",brand:"POCO",price:29999,op:34999,cat:"phones",badge:"hot",r:4.6,rv:14210,desc:"MediaTek Dimensity 8400 Ultra with 6000mAh battery."},
+  {id:35,name:"iQOO Z9 Turbo+",brand:"iQOO",price:24999,op:28999,cat:"phones",badge:"new",r:4.5,rv:9320,desc:"Snapdragon 8s Gen 3, 144Hz AMOLED and 80W FlashCharge."},
+  {id:36,name:"MacBook Air M4 13\"",brand:"Apple",price:99900,op:109900,cat:"computing",badge:"new",r:4.9,rv:18920,desc:"M4 chip delivers breakthrough performance with 18-hour battery life."},
+  {id:37,name:"Dell XPS 15 OLED 2025",brand:"Dell",price:189990,op:209990,cat:"computing",badge:"",r:4.8,rv:7421,desc:"Intel Core Ultra 9, RTX 4060 and 3.5K OLED touch display."},
+  {id:38,name:"Logitech MX Master 3S Mouse",brand:"Logitech",price:8999,op:10999,cat:"computing",badge:"deal",r:4.8,rv:67210,desc:"8K DPI MagSpeed scroll wheel and whisper-quiet click technology."},
+  {id:39,name:"Keychron K2 Pro Mechanical Keyboard",brand:"Keychron",price:8999,op:11499,cat:"computing",badge:"",r:4.7,rv:12310,desc:"QMK/VIA compatible 75% layout with hot-swap sockets."},
+  {id:40,name:"Samsung T7 Portable SSD 1TB",brand:"Samsung",price:8999,op:11999,cat:"computing",badge:"deal",r:4.7,rv:54310,desc:"540MB/s read speed, password protection and compact form factor."},
+  {id:41,name:"TP-Link Archer AXE5400 Wi-Fi 6E Router",brand:"TP-Link",price:14999,op:18999,cat:"computing",badge:"",r:4.5,rv:8921,desc:"Tri-band Wi-Fi 6E with 6GHz band for ultra-fast wireless speeds."},
+  {id:42,name:"Anker USB-C Hub 7-in-1",brand:"Anker",price:3499,op:4999,cat:"computing",badge:"deal",r:4.6,rv:43210,desc:"4K HDMI, 100W PD, SD card reader and 3 USB-A ports."},
+  {id:43,name:"WD My Passport 4TB External HDD",brand:"WD",price:9999,op:12999,cat:"computing",badge:"deal",r:4.5,rv:32140,desc:"256-bit AES hardware encryption with portable USB-C design."},
+  {id:44,name:"Dell 27\" 4K UHD Monitor S2722QC",brand:"Dell",price:34990,op:44990,cat:"computing",badge:"",r:4.6,rv:5432,desc:"4K IPS panel with USB-C 65W charging and ComfortView Plus."},
+  {id:45,name:"Corsair K70 RGB PRO Keyboard",brand:"Corsair",price:12999,op:15999,cat:"computing",badge:"hot",r:4.7,rv:9821,desc:"Cherry MX switches, per-key RGB and aircraft-grade aluminium frame."},
+  {id:46,name:"Sony PlayStation 5 Slim",brand:"Sony",price:47990,op:54990,cat:"gaming",badge:"hot",r:4.9,rv:76430,desc:"Custom AMD GPU, ultra-high-speed SSD and DualSense haptic controller."},
+  {id:47,name:"Xbox Series X",brand:"Microsoft",price:54990,op:59990,cat:"gaming",badge:"",r:4.8,rv:54210,desc:"4K gaming at up to 120fps with 1TB custom NVMe SSD."},
+  {id:48,name:"Nintendo Switch 2",brand:"Nintendo",price:39999,op:44999,cat:"gaming",badge:"new",r:4.9,rv:43210,desc:"Upgraded display, more powerful hardware and backward compatibility."},
+  {id:49,name:"Razer DeathAdder V3 Pro Mouse",brand:"Razer",price:12999,op:14999,cat:"gaming",badge:"",r:4.7,rv:8932,desc:"90-hour battery, Focus Pro 30K optical sensor and ultra-lightweight."},
+  {id:50,name:"SteelSeries Arctis Nova Pro Wireless",brand:"SteelSeries",price:27999,op:32999,cat:"gaming",badge:"top",r:4.8,rv:7821,desc:"Hi-Res audio, ANC and simultaneous dual wireless connections."},
+  {id:51,name:"Logitech G Pro X Superlight 2",brand:"Logitech",price:14999,op:17999,cat:"gaming",badge:"top",r:4.8,rv:12310,desc:"HERO 2 sensor, 95-hour battery and only 60g total weight."},
+  {id:52,name:"PlayStation DualSense Edge Controller",brand:"Sony",price:17990,op:19990,cat:"gaming",badge:"",r:4.7,rv:9821,desc:"Customizable controls, swappable modules and built-in profiles."},
+  {id:53,name:"ASUS ROG Ally X Handheld Console",brand:"ASUS",price:89990,op:99990,cat:"gaming",badge:"hot",r:4.6,rv:5432,desc:"AMD Ryzen Z1 Extreme, 80Wh battery and 7\" 120Hz display."},
+  {id:54,name:"Razer Kishi Ultra Controller",brand:"Razer",price:11999,op:14999,cat:"gaming",badge:"new",r:4.5,rv:4321,desc:"Universal mobile gaming controller with hall effect triggers."},
+  {id:55,name:"HyperX Cloud III Wireless Headset",brand:"HyperX",price:13999,op:16999,cat:"gaming",badge:"deal",r:4.6,rv:8921,desc:"53mm angled drivers, 120-hour battery and DTS:X Spatial Audio."},
+  {id:56,name:"Amazon Echo Dot 5th Gen",brand:"Amazon",price:4999,op:6999,cat:"smarthome",badge:"deal",r:4.5,rv:98210,desc:"Improved audio, Eero Wi-Fi extender and Alexa voice assistant."},
+  {id:57,name:"Google Nest Hub 2nd Gen",brand:"Google",price:8999,op:10999,cat:"smarthome",badge:"new",r:4.4,rv:22100,desc:"7\" smart display with sleep sensing and Google Home control."},
+  {id:58,name:"Philips Hue Color Starter Kit",brand:"Philips",price:14999,op:17999,cat:"smarthome",badge:"",r:4.6,rv:14210,desc:"16 million colours, voice control and rich smart home integrations."},
+  {id:59,name:"TP-Link Tapo Smart Plug P110",brand:"TP-Link",price:999,op:1499,cat:"smarthome",badge:"deal",r:4.3,rv:45200,desc:"Energy monitoring smart plug with Alexa and Google Assistant support."},
+  {id:60,name:"Ring Video Doorbell 4",brand:"Ring",price:12999,op:15999,cat:"smarthome",badge:"",r:4.5,rv:19800,desc:"1080p HD, colour pre-roll and advanced motion detection."},
+  {id:61,name:"Amazon Echo Show 8 (3rd Gen)",brand:"Amazon",price:13999,op:17999,cat:"smarthome",badge:"hot",r:4.6,rv:31020,desc:"8\" HD display, spatial audio and Alexa smart home hub."},
+  {id:62,name:"Sonos Era 100 Smart Speaker",brand:"Sonos",price:22999,op:27999,cat:"smarthome",badge:"",r:4.7,rv:8921,desc:"Stereo sound, AirPlay 2 and built-in voice assistant support."},
+  {id:63,name:"Aqara Smart Hub M2",brand:"Aqara",price:4999,op:6999,cat:"smarthome",badge:"deal",r:4.4,rv:7820,desc:"Zigbee 3.0 hub with Matter support and local processing."},
+  {id:64,name:"Xiaomi Smart Home Hub 2",brand:"Xiaomi",price:3499,op:4999,cat:"smarthome",badge:"new",r:4.3,rv:12430,desc:"Controls 100+ devices, WiFi+BLE+Zigbee and NFC unlock."},
+  {id:65,name:"Arlo Pro 5S Security Camera",brand:"Arlo",price:24999,op:29999,cat:"smarthome",badge:"",r:4.6,rv:6520,desc:"2K HDR video, colour night vision and 180 degree viewing angle."},
+  {id:66,name:"Sony Alpha A7 IV Mirrorless Camera",brand:"Sony",price:259990,op:279990,cat:"cameras",badge:"top",r:4.9,rv:8920,desc:"33MP full-frame BSI-CMOS, 4K 60p video and 10fps burst."},
+  {id:67,name:"Canon EOS R50 Mirrorless Camera",brand:"Canon",price:79990,op:89990,cat:"cameras",badge:"new",r:4.7,rv:6310,desc:"24.2MP APS-C CMOS, 4K video and dual pixel autofocus."},
+  {id:68,name:"Nikon Z50 II Mirrorless Camera",brand:"Nikon",price:74990,op:84990,cat:"cameras",badge:"",r:4.6,rv:4320,desc:"20.9MP DX-format, 4K 30p video and 11fps continuous shooting."},
+  {id:69,name:"Fujifilm X100VI",brand:"Fujifilm",price:169990,op:184990,cat:"cameras",badge:"hot",r:4.9,rv:12410,desc:"40MP X-Trans CMOS 5 HR, in-body stabilisation and 6.2K video."},
+  {id:70,name:"Sony ZV-E10 II Vlog Camera",brand:"Sony",price:64990,op:74990,cat:"cameras",badge:"new",r:4.7,rv:9820,desc:"26MP APS-C, 4K vlogging camera with directional 3-capsule mic."},
+  {id:71,name:"DJI Mini 4 Pro Drone",brand:"DJI",price:74990,op:84990,cat:"cameras",badge:"hot",r:4.8,rv:14320,desc:"4K/60fps omnidirectional obstacle sensing and 34-min flight time."},
+  {id:72,name:"GoPro HERO 13 Black",brand:"GoPro",price:44990,op:49990,cat:"cameras",badge:"deal",r:4.7,rv:18920,desc:"5.3K60 video, HyperSmooth 6.0 stabilisation and waterproof to 10m."},
+  {id:73,name:"Panasonic Lumix S5 II",brand:"Panasonic",price:189990,op:209990,cat:"cameras",badge:"",r:4.7,rv:5430,desc:"24.2MP full-frame, phase hybrid AF and 6K open-gate video."},
+  {id:74,name:"Logitech C920s HD Pro Webcam",brand:"Logitech",price:7990,op:9990,cat:"cameras",badge:"deal",r:4.5,rv:43210,desc:"Full HD 1080p/30fps, privacy shutter and stereo audio."},
+  {id:75,name:"DJI Osmo Pocket 3",brand:"DJI",price:54990,op:59990,cat:"cameras",badge:"new",r:4.8,rv:9820,desc:"1\" CMOS sensor, 4K/120fps and 3-axis stabilised gimbal camera."},
+  {id:76,name:"Belkin 65W GaN USB-C Charger",brand:"Belkin",price:3499,op:4999,cat:"accessories",badge:"deal",r:4.6,rv:23410,desc:"65W GaN fast charger with 3-port design for multiple devices."},
+  {id:77,name:"Anker PowerCore 26800mAh Power Bank",brand:"Anker",price:4999,op:6999,cat:"accessories",badge:"",r:4.7,rv:54320,desc:"Charges iPhone 16 Pro up to 7 times with 65W output."},
+  {id:78,name:"Spigen 240W USB-C to USB-C Cable",brand:"Spigen",price:999,op:1499,cat:"accessories",badge:"deal",r:4.5,rv:18920,desc:"240W super-fast charging, braided nylon, 2-metre length."},
+  {id:79,name:"SanDisk Extreme Pro 256GB microSD",brand:"SanDisk",price:3999,op:5499,cat:"accessories",badge:"deal",r:4.7,rv:67210,desc:"200MB/s read, A2 rated and V30 class for 4K video recording."},
+  {id:80,name:"Twelve South HiRise 3 Laptop Stand",brand:"Twelve South",price:8990,op:10990,cat:"accessories",badge:"",r:4.6,rv:6720,desc:"Height-adjustable aluminium stand with cable management."},
+  {id:81,name:"Belkin 15W Wireless Charging Pad",brand:"Belkin",price:3499,op:4499,cat:"accessories",badge:"deal",r:4.4,rv:32100,desc:"Qi2 15W fast wireless charging with LED indicator."},
+  {id:82,name:"Ugreen Cable Organiser Kit",brand:"Ugreen",price:1299,op:1999,cat:"accessories",badge:"deal",r:4.5,rv:45300,desc:"6-piece magnetic cable management for home and office setup."},
+  {id:83,name:"Redmi 33W 20000mAh Powerbank",brand:"Xiaomi",price:1999,op:2999,cat:"accessories",badge:"deal",r:4.4,rv:89210,desc:"33W fast charging, LED indicator and dual USB-A+C output."},
+  {id:84,name:"Spigen Tempered Glass Screen Protector",brand:"Spigen",price:799,op:1299,cat:"accessories",badge:"",r:4.6,rv:120300,desc:"9H hardness, oleophobic coating and case-friendly fit."},
+  {id:85,name:"Pitaka MagEZ Case 4 for iPhone 16",brand:"Pitaka",price:5999,op:7999,cat:"accessories",badge:"new",r:4.7,rv:4320,desc:"600D aramid fiber, MagSafe compatible at only 1mm thickness."},
+  {id:86,name:"Mi Body Composition Scale 2",brand:"Xiaomi",price:1999,op:2999,cat:"health",badge:"deal",r:4.4,rv:87210,desc:"13 body metrics, BIA sensor and 100g precision."},
+  {id:87,name:"Omron HEM-7142T1 BP Monitor",brand:"Omron",price:3499,op:4999,cat:"health",badge:"",r:4.6,rv:54320,desc:"Clinically validated, Bluetooth sync and IntelliSense technology."},
+  {id:88,name:"Oxiline Pulse X Pro Pulse Oximeter",brand:"Oxiline",price:1999,op:2999,cat:"health",badge:"deal",r:4.5,rv:23410,desc:"SpO2, pulse rate and perfusion index with OLED display."},
+  {id:89,name:"Fitbit Inspire 3 Fitness Tracker",brand:"Fitbit",price:7499,op:9999,cat:"health",badge:"deal",r:4.5,rv:32100,desc:"Heart rate, Sleep Score, stress management and 10-day battery."},
+  {id:90,name:"Accu-Chek Instant Glucometer",brand:"Accu-Chek",price:1499,op:2499,cat:"health",badge:"",r:4.6,rv:67210,desc:"2-second test time, Bluetooth and mySugr app integration."},
+  {id:91,name:"iHealth No-Touch Thermometer",brand:"iHealth",price:2499,op:3499,cat:"health",badge:"new",r:4.5,rv:43200,desc:"Non-contact infrared, 1-second reading and fever alarm."},
+  {id:92,name:"Withings Sleep Analyzer",brand:"Withings",price:9999,op:12999,cat:"health",badge:"",r:4.4,rv:8920,desc:"Under-mattress sleep tracking, snoring detection and apnea detection."},
+  {id:93,name:"Upright GO 2 Posture Corrector",brand:"Upright",price:6999,op:8999,cat:"health",badge:"new",r:4.3,rv:6720,desc:"Smart vibrating trainer that helps retrain posture in 2 weeks."},
+  {id:94,name:"Beurer PM 70 Sports Watch",brand:"Beurer",price:4999,op:6999,cat:"health",badge:"deal",r:4.3,rv:5430,desc:"GPS running watch with heart rate, calorie tracking and 20-hour battery."},
+  {id:95,name:"Acu-Life Rechargeable TENS EMS Unit",brand:"Acu-Life",price:3999,op:5999,cat:"health",badge:"",r:4.4,rv:9820,desc:"Dual-channel TENS/EMS for pain relief and muscle stimulation."},
+  {id:96,name:"Skullcandy Crusher ANC 2",brand:"Skullcandy",price:15999,op:19999,cat:"audio",badge:"deal",r:4.5,rv:7820,desc:"Adjustable sensory bass, personal sound and 50-hour battery."},
+  {id:97,name:"Realme Watch S2",brand:"Realme",price:3999,op:5999,cat:"wearables",badge:"new",r:4.3,rv:18920,desc:"1.43\" AMOLED, BT calling and 15-day battery life."},
+  {id:98,name:"Canon PowerShot V10 Vlog Camera",brand:"Canon",price:44990,op:49990,cat:"cameras",badge:"new",r:4.5,rv:6730,desc:"1\" stacked CMOS sensor, built-in ND filter and 4K video."},
+  {id:99,name:"Razer Wolverine V3 Pro Controller",brand:"Razer",price:16999,op:19999,cat:"gaming",badge:"new",r:4.6,rv:4320,desc:"Hall effect analog sticks, wireless, 30-hour battery and haptics."},
+  {id:100,name:"Ecobee Smart Thermostat Premium",brand:"Ecobee",price:19999,op:24999,cat:"smarthome",badge:"",r:4.7,rv:9820,desc:"Air quality monitor, Alexa built-in and SmartSensor support."}
+];
+
+let cart={}, curCat='all', modalId=null, selectedPayment='upi';
+let currentUser=null, orderHistory=[], wishlist=[1,4,16,27,46];
+
+// ── REGISTERED USERS STORE (demo) ──
+// Format: { email: { password, name, phone } }
+const registeredUsers = {
+  'test@example.com': { password: 'password123', name: 'Test User', phone: '+91 98765 43210' }
+};
+
+function stars(r){return '★'.repeat(Math.floor(r))+'☆'.repeat(5-Math.floor(r));}
+function fmt(n){return '₹'+n.toLocaleString('en-IN');}
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+function openPage(id){document.getElementById(id).classList.add('open');}
+function closePage(id){document.getElementById(id).classList.remove('open');}
+function showShop(){}
+
+function render(arr){
+  const g=document.getElementById('grid');
+  if(!arr.length){g.innerHTML='<p style="color:var(--muted);padding:20px;grid-column:1/-1">No products found.</p>';return;}
+  g.innerHTML=arr.map(p=>`
+    <div class="card" onclick="openModal(${p.id})">
+      ${p.badge?`<div class="bdg b-${p.badge}">${p.badge.toUpperCase()}</div>`:''}
+      <img class="card-img" src="${gi(p.id)}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400&h=400&q=80'"/>
+      <div class="cb">
+        <div class="cbrand">${p.brand}</div>
+        <div class="cname">${p.name}</div>
+        <div><span class="stars">${stars(p.r)}</span> <span class="rct">(${p.rv.toLocaleString()})</span></div>
+        <div class="cfoot">
+          <div><span class="oprice">${fmt(p.op)}</span><span class="price">${fmt(p.price)}</span></div>
+          <button class="add" onclick="event.stopPropagation();addToCart(${p.id})">+</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function af(){
+  const q=document.getElementById('si').value.toLowerCase();
+  const sv=document.getElementById('ss').value;
+  const mp=parseInt(document.getElementById('mp').value);
+  document.getElementById('plabel').textContent=mp>=200000?'All':fmt(mp);
+  let arr=P.filter(p=>{
+    if(curCat==='deals') return p.badge==='deal';
+    if(curCat!=='all' && p.cat!==curCat) return false;
+    if(p.price>mp) return false;
+    if(q && !p.name.toLowerCase().includes(q) && !p.brand.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  if(sv==='price-asc') arr.sort((a,b)=>a.price-b.price);
+  else if(sv==='price-desc') arr.sort((a,b)=>b.price-a.price);
+  else if(sv==='rating') arr.sort((a,b)=>b.r-a.r);
+  else if(sv==='name') arr.sort((a,b)=>a.name.localeCompare(b.name));
+  document.getElementById('rc').textContent=arr.length+' products';
+  document.getElementById('ss2').textContent=arr.length+' products';
+  render(arr);
+}
+
+function fc(cat,el){
+  curCat=cat;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  if(el) el.classList.add('active');
+  const labels={all:'All Gadgets',audio:'Audio',wearables:'Wearables',phones:'Phones & Tablets',computing:'Computing',gaming:'Gaming',smarthome:'Smart Home',cameras:'Cameras',accessories:'Accessories',health:'Health Tech',deals:'Best Deals'};
+  document.getElementById('st').textContent=labels[cat]||'Products';
+  af();
+}
+
+function addToCart(id,qty=1){cart[id]=(cart[id]||0)+qty;updateCart();showToast('Added to cart 🛒');}
+function updateCart(){
+  const items=Object.keys(cart);
+  document.getElementById('cc').textContent=items.reduce((s,k)=>s+cart[k],0);
+  let html='',total=0;
+  items.forEach(id=>{
+    const p=P.find(x=>x.id==id); if(!p) return;
+    total+=p.price*cart[id];
+    html+=`<div class="ci"><img class="cimg" src="${gi(p.id)}" alt=""/><div class="cinfo"><div class="cname2">${p.name}</div><div class="cprice">${fmt(p.price)}</div><div class="qty"><button class="qb" onclick="changeQty(${id},-1)">−</button><span class="qv">${cart[id]}</span><button class="qb" onclick="changeQty(${id},1)">+</button></div></div></div>`;
+  });
+  document.getElementById('cartItems').innerHTML=html||'<p class="empty">🛒<br/>Cart is empty.<br/>Start shopping!</p>';
+  document.getElementById('cartTotal').textContent=fmt(total);
+}
+function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart();}
+function openCart(){document.getElementById('drawer').classList.add('open');document.getElementById('ov').classList.add('open');}
+function closeCart(){document.getElementById('drawer').classList.remove('open');document.getElementById('ov').classList.remove('open');}
+
+function openModal(id){
+  const p=P.find(x=>x.id===id); if(!p) return;
+  modalId=id;
+  document.getElementById('mImg').src=gi(id);
+  document.getElementById('mBrand').textContent=p.brand;
+  document.getElementById('mName').textContent=p.name;
+  document.getElementById('mDesc').textContent=p.desc;
+  document.getElementById('mPrice').textContent=fmt(p.price);
+  document.getElementById('mOld').textContent='Was '+fmt(p.op);
+  document.getElementById('mAdd').onclick=()=>{addToCart(id);document.getElementById('mbg').classList.remove('open');};
+  document.getElementById('mbg').classList.add('open');
+}
+function closeModal(e){if(e.target===document.getElementById('mbg'))document.getElementById('mbg').classList.remove('open');}
+
+function switchTab(tab){
+  document.querySelectorAll('.auth-tab').forEach((t,i)=>t.classList.toggle('active',(tab==='login'&&i===0)||(tab==='register'&&i===1)));
+  document.getElementById('loginForm').style.display=tab==='login'?'block':'none';
+  document.getElementById('registerForm').style.display=tab==='register'?'block':'none';
+  // Clear error when switching tabs
+  const err=document.getElementById('loginError');
+  if(err){err.style.display='none';err.textContent='';}
+}
+
+function showLoginError(msg){
+  const err=document.getElementById('loginError');
+  err.textContent=msg;
+  err.style.display='block';
+  // Shake animation
+  err.style.animation='none';
+  err.offsetHeight;
+  err.style.animation='shake 0.4s ease';
+}
+
+function doLogin(){
+  const e=document.getElementById('loginEmail').value.trim();
+  const pw=document.getElementById('loginPass').value;
+
+  // Hide any previous error
+  const err=document.getElementById('loginError');
+  err.style.display='none';
+
+  // Validation checks
+  if(!e && !pw){ showLoginError('Please enter your email and password.'); return; }
+  if(!e){ showLoginError('Please enter your email address.'); return; }
+  if(!pw){ showLoginError('Please enter your password.'); return; }
+
+  const emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!emailRe.test(e)){ showLoginError('Please enter a valid email address.'); return; }
+  if(pw.length < 6){ showLoginError('Password must be at least 6 characters.'); return; }
+
+  // Check credentials against registered users
+  const user=registeredUsers[e.toLowerCase()];
+  if(!user){ showLoginError('No account found with this email. Please register first.'); return; }
+  if(user.password !== pw){ showLoginError('Incorrect password. Please try again.'); return; }
+
+  // Success — log in
+  const dn=user.name;
+  setLoggedIn({name:dn,email:e,phone:user.phone,dob:'15 Aug 1995',gender:'Male',since:'Jan 2024'});
+  closePage('loginPage');
+  showToast('Welcome back, '+dn.split(' ')[0]+'! 👋');
+}
+
+function doRegister(){
+  const fn=document.getElementById('regFname').value.trim()||'Raj';
+  const ln=document.getElementById('regLname').value.trim()||'Kumar';
+  const em=document.getElementById('regEmail').value.trim()||'user@example.com';
+  const ph=document.getElementById('regPhone').value.trim()||'+91 98765 43210';
+  const fullName=(fn+' '+ln).trim();
+  // Register the new user so they can log in later
+  registeredUsers[em.toLowerCase()]={ password: 'password123', name: fullName, phone: ph };
+  setLoggedIn({name:fullName,email:em,phone:ph,dob:'',gender:'',since:'Apr 2026'});
+  closePage('loginPage');
+  showToast('Account created! Welcome '+fn+' 🎉');
+}
+
+function socialLogin(p){
+  setLoggedIn({name:'Tech Enthusiast',email:'user@'+p.toLowerCase()+'.com',phone:'+91 98765 43210',dob:'',gender:'',since:'Apr 2026'});
+  closePage('loginPage');
+  showToast('Signed in with '+p+' ✓');
+}
+
+function setLoggedIn(user){
+  currentUser=user;
+  orderHistory=[
+    {id:'EM-'+Math.floor(800000+Math.random()*100000),date:'2 Apr 2026',status:'delivered',items:[27,16],total:165800},
+    {id:'EM-'+Math.floor(700000+Math.random()*100000),date:'18 Mar 2026',status:'shipped',items:[46,50],total:75989},
+    {id:'EM-'+Math.floor(600000+Math.random()*100000),date:'5 Feb 2026',status:'delivered',items:[38],total:8999},
+  ];
+  const signInBtn=document.getElementById('navSignIn');
+  const avatarBtn=document.getElementById('navAvatar');
+  if(signInBtn) signInBtn.style.display='none';
+  if(avatarBtn){
+    const initials=user.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)||'ME';
+    avatarBtn.textContent=initials;
+    avatarBtn.classList.add('show');
+    avatarBtn.title='Hi, '+user.name.split(' ')[0]+'!';
+  }
+  const pAvatar=document.getElementById('profileAvatar');
+  if(pAvatar) pAvatar.childNodes[0].textContent=user.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)||'ME';
+  document.getElementById('profileDisplayName').textContent=user.name;
+  document.getElementById('profileDisplayEmail').textContent=user.email;
+  document.getElementById('profileDisplayPhone').textContent=user.phone;
+  document.getElementById('pv-name').textContent=user.name;
+  document.getElementById('pv-email').textContent=user.email;
+  document.getElementById('pv-phone').textContent=user.phone;
+  document.getElementById('pv-dob').textContent=user.dob||'Not set';
+  document.getElementById('pv-gender').textContent=user.gender||'Not set';
+  document.getElementById('pv-since').textContent=user.since||'Apr 2026';
+  document.getElementById('statOrders').textContent=orderHistory.length;
+  renderOrders(); renderAddresses(); renderWishlist();
+}
+
+function doLogout(){
+  currentUser=null; orderHistory=[];
+  document.getElementById('navSignIn').style.display='';
+  document.getElementById('navAvatar').classList.remove('show');
+  closePage('profilePage');
+  showToast('Signed out. See you soon! 👋');
+}
+
+function switchProfileTab(tab){
+  const tabs=['info','orders','addresses','wishlist','settings'];
+  document.querySelectorAll('.ptab').forEach((t,i)=>t.classList.toggle('active',tabs[i]===tab));
+  document.querySelectorAll('.ptab-content').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+}
+function toggleEditProfile(){
+  const v=document.getElementById('profileView'), e=document.getElementById('profileEdit');
+  const editing=e.style.display!=='none';
+  if(editing){v.style.display='block';e.style.display='none';}
+  else{
+    if(currentUser){
+      const pts=currentUser.name.split(' ');
+      document.getElementById('pe-fname').value=pts[0]||'';
+      document.getElementById('pe-lname').value=pts.slice(1).join(' ')||'';
+      document.getElementById('pe-email').value=currentUser.email||'';
+      document.getElementById('pe-phone').value=currentUser.phone||'';
+      document.getElementById('pe-gender').value=currentUser.gender||'Male';
+    }
+    v.style.display='none'; e.style.display='block';
+  }
+}
+function saveProfile(){
+  const fn=document.getElementById('pe-fname').value;
+  const ln=document.getElementById('pe-lname').value;
+  const em=document.getElementById('pe-email').value;
+  const ph=document.getElementById('pe-phone').value;
+  const gn=document.getElementById('pe-gender').value;
+  const dob=document.getElementById('pe-dob').value;
+  if(!fn||!em){showToast('Name and email are required');return;}
+  const fullName=(fn+' '+ln).trim();
+  const dobFmt=dob?new Date(dob).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):(currentUser.dob||'');
+  currentUser={...currentUser,name:fullName,email:em,phone:ph,gender:gn,dob:dobFmt};
+  setLoggedIn(currentUser);
+  toggleEditProfile();
+  showToast('Profile updated ✓');
+}
+
+function renderOrders(){
+  const el=document.getElementById('ordersList');
+  if(!orderHistory.length){el.innerHTML='<p class="empty" style="margin-top:30px">No orders yet.<br/>Start shopping!</p>';return;}
+  const SI={delivered:{label:'Delivered',cls:'status-delivered'},shipped:{label:'Shipped',cls:'status-shipped'},processing:{label:'Processing',cls:'status-processing'}};
+  el.innerHTML=orderHistory.map(o=>{
+    const si=SI[o.status]||SI.processing;
+    const thumbs=o.items.map(id=>`<img class="order-thumb" src="${gi(id)}" alt="" onerror="this.style.background='var(--c2)'">`).join('');
+    const names=o.items.map(id=>{const p=P.find(x=>x.id==id);return p?p.name.split(' ').slice(0,3).join(' '):'Item';}).join(', ');
+    return`<div class="order-card"><div class="order-head"><div><div class="order-id-tag">#${o.id}</div><div style="font-size:11px;color:var(--muted);margin-top:2px">${o.date}</div></div><span class="order-status ${si.cls}">${si.label}</span></div><div class="order-items-preview">${thumbs}</div><div style="font-size:12px;color:var(--muted);margin-bottom:8px">${names}</div><div class="order-meta"><span>${o.items.length} item${o.items.length>1?'s':''}</span><span class="order-total-val">${fmt(o.total)}</span></div>${o.status==='delivered'?`<button class="fbtn2" style="margin-top:10px;font-size:12px;padding:8px" onclick="showToast('Reorder placed! 🛒')">🔁 Reorder</button>`:''}</div>`;
+  }).join('');
+}
+
+function renderAddresses(){
+  const el=document.getElementById('addressList');
+  const addrs=[
+    {name:currentUser?currentUser.name:'Raj Kumar',phone:currentUser?currentUser.phone:'+91 98765 43210',addr:'Flat 4B, Green Towers, MG Road, Koramangala',city:'Bengaluru',state:'Karnataka',pin:'560034',landmark:'Near Metro Station',isDefault:true},
+    {name:'Priya Kumar',phone:'+91 91234 56789',addr:'12, Lotus Colony, Anna Nagar',city:'Chennai',state:'Tamil Nadu',pin:'600040',landmark:'',isDefault:false},
+  ];
+  el.innerHTML=addrs.map(a=>`<div class="addr-card${a.isDefault?' default-addr':''}">${a.isDefault?'<div class="addr-default-tag">Default</div>':''}<div class="addr-name">${a.name}</div><div class="addr-text">${a.addr},<br/>${a.city}, ${a.state} — ${a.pin}${a.landmark?'<br/>Near: '+a.landmark:''}</div><div class="addr-phone">📞 ${a.phone}</div><div class="addr-actions"><button class="addr-action-btn" onclick="showToast('Edit — coming soon!')">✏️ Edit</button>${!a.isDefault?`<button class="addr-action-btn" onclick="showToast('Set as default ✓')">📍 Default</button>`:''}<button class="addr-action-btn" style="color:#ff7070;border-color:#ff4f4f30" onclick="showToast('Address removed')">🗑 Remove</button></div></div>`).join('');
+}
+
+function renderWishlist(){
+  const el=document.getElementById('wishlistGrid');
+  document.getElementById('statWishlist').textContent=wishlist.length;
+  if(!wishlist.length){el.innerHTML='<p class="empty" style="margin-top:20px;grid-column:1/-1">Wishlist is empty.</p>';return;}
+  el.innerHTML=wishlist.map(id=>{
+    const p=P.find(x=>x.id==id); if(!p) return'';
+    return`<div class="wish-item"><img class="wish-img" src="${gi(id)}" alt="" onclick="openModal(${id})"/><div class="wish-info"><div class="wish-name">${p.name}</div><div class="wish-price">${fmt(p.price)}</div><button class="wish-remove" onclick="removeWishlist(${id})">✕ Remove</button><button class="fbtn2" style="margin-top:4px;padding:6px;font-size:11px" onclick="addToCart(${id})">Add to Cart</button></div></div>`;
+  }).join('');
+}
+function removeWishlist(id){wishlist=wishlist.filter(x=>x!==id);renderWishlist();showToast('Removed from wishlist');}
+
+function goToCheckout(){
+  closeCart();
+  const items=Object.keys(cart);
+  if(!items.length){showToast('Your cart is empty!');return;}
+  let html='<h4>Order Summary</h4>';
+  let total=0, count=0;
+  items.forEach(id=>{
+    const p=P.find(x=>x.id==id); if(!p) return;
+    total+=p.price*cart[id]; count+=cart[id];
+    html+=`<div class="os-item"><span>${p.name.substring(0,30)}... x${cart[id]}</span><span>${fmt(p.price*cart[id])}</span></div>`;
+  });
+  const ship=total>=999?0:49;
+  html+=`<div class="os-item"><span>Shipping</span><span>${ship===0?'FREE':'₹'+ship}</span></div>`;
+  html+=`<div class="os-total"><span>${count} items</span><span>${fmt(total+ship)}</span></div>`;
+  document.getElementById('checkoutSummary').innerHTML=html;
+  openPage('checkoutPage');
+}
+function selectPayment(method){
+  selectedPayment=method;
+  ['upi','card','netbanking','cod'].forEach(m=>{
+    document.getElementById('pm-'+m).classList.toggle('selected',m===method);
+    document.getElementById(m+'Details').style.display=m===method?'block':'none';
+  });
+}
+function placeOrder(){
+  const name=document.getElementById('dlName').value;
+  const phone=document.getElementById('dlPhone').value;
+  const address=document.getElementById('dlAddress').value;
+  const city=document.getElementById('dlCity').value;
+  const pin=document.getElementById('dlPin').value;
+  const email=document.getElementById('dlEmail').value;
+  if(!name||!phone||!address||!city||!pin){showToast('Please fill all required fields ⚠️');return;}
+  if(!/^\d{6}$/.test(pin)){showToast('Enter a valid 6-digit PIN code');return;}
+  if(!/^\+?[\d\s\-]{10,}$/.test(phone)){showToast('Enter a valid mobile number');return;}
+  const orderId='EM-'+Math.floor(100000+Math.random()*900000);
+  document.getElementById('orderId').textContent='Order #'+orderId;
+  if(!currentUser){
+    currentUser={name,email:email||'',phone,dob:'',gender:'',since:'Apr 2026'};
+    orderHistory=[];
+    setLoggedIn(currentUser);
+  }
+  const cartItemIds=Object.keys(cart).map(id=>parseInt(id));
+  let total=0; Object.keys(cart).forEach(id=>{const p=P.find(x=>x.id==id);if(p)total+=p.price*cart[id];});
+  orderHistory.unshift({id:orderId,date:'Today',status:'processing',items:cartItemIds.slice(0,4),total});
+  document.getElementById('statOrders').textContent=orderHistory.length;
+  cart={}; updateCart();
+  closePage('checkoutPage'); openPage('successPage');
+}
+function continueShopping(){closePage('successPage');window.scrollTo({top:0,behavior:'smooth'});}
+
+// Shake animation for error
+const styleEl=document.createElement('style');
+styleEl.textContent='@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}';
+document.head.appendChild(styleEl);
+
+af();
+</script>
+</body>
+</html>
